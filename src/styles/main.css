@@ -594,19 +594,21 @@ a {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(1040px, 84%);
-  height: 18px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(66, 133, 244, 0.45) 18%,
-    rgba(52, 168, 83, 0.45) 42%,
-    rgba(251, 188, 4, 0.45) 66%,
-    rgba(234, 67, 53, 0.45) 84%,
-    transparent 100%
-  );
-  filter: blur(12px);
+  transform: translate3d(-50%, -50%, 0);
+  width: min(1140px, 96%);
+  height: 64px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 22% 52% at 20% 50%, rgba(66, 133, 244, 0.56) 0%, rgba(66, 133, 244, 0.18) 44%, transparent 74%),
+    radial-gradient(ellipse 22% 52% at 42% 50%, rgba(52, 168, 83, 0.52) 0%, rgba(52, 168, 83, 0.16) 44%, transparent 74%),
+    radial-gradient(ellipse 22% 52% at 64% 50%, rgba(251, 188, 4, 0.5) 0%, rgba(251, 188, 4, 0.15) 44%, transparent 74%),
+    radial-gradient(ellipse 22% 52% at 82% 50%, rgba(234, 67, 53, 0.52) 0%, rgba(234, 67, 53, 0.16) 44%, transparent 74%);
+  animation: spectrumBreathe 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes spectrumBreathe {
+  0% { opacity: 0.72; }
+  100% { opacity: 1; }
 }
 
 /* ==========================================================================
@@ -2161,13 +2163,13 @@ a {
   .irid-orb {
     filter: none;
     mix-blend-mode: normal;
-    animation: none;
     will-change: auto;
   }
 
   .chrome-pixel-title {
-    animation: none;
-    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+    filter:
+      drop-shadow(0 2px 0 rgba(255, 255, 255, 0.16))
+      drop-shadow(0 12px 22px rgba(0, 0, 0, 0.6));
   }
 
   .bokeh-el {
@@ -2189,20 +2191,17 @@ a {
   }
 
   .miaw-sprite,
-  .dance-sprite,
+  .dance-sprite {
+    filter: none;
+  }
+
   .giant-name {
     filter: none;
+    text-shadow: 0 0 22px rgba(147, 197, 253, 0.2);
   }
 
   .confused-cat-img {
-    animation: none;
     filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
-  }
-
-  .spectrum-glow {
-    height: 8px;
-    filter: none;
-    opacity: 0.45;
   }
 }
 
