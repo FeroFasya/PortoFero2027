@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 
 const lightPos = Math.random() < 0.5 ? 'pos-horizon' : 'pos-diagonal';
+const isCovered = ref(false);
 
 const heroRef = ref(null);
 const heroCenterRef = ref(null);
@@ -30,16 +31,60 @@ function fitHeroTitle() {
 }
 
 onMounted(() => {
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitHeroTitle);
-  }
-  window.addEventListener('resize', fitHeroTitle);
-  cleanupResize = () => window.removeEventListener('resize', fitHeroTitle);
-  fitHeroTitle();
-
   const hero = heroRef.value;
+  if (!hero) return;
+
+  let lastWindowWidth = window.innerWidth;
+  let cachedHeroHeight = hero.offsetHeight || window.innerHeight;
+
+  function updateCoveredState() {
+    const scrollTop = window.scrollY || 0;
+    const nextCovered = scrollTop >= cachedHeroHeight + 80;
+    if (nextCovered !== isCovered.value) {
+      isCovered.value = nextCovered;
+      if (nextCovered && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+    return scrollTop;
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      fitHeroTitle();
+      cachedHeroHeight = hero.offsetHeight || window.innerHeight;
+      updateCoveredState();
+    });
+  }
+
+  fitHeroTitle();
+  updateCoveredState();
+
+  const onResize = () => {
+    const nextWidth = window.innerWidth;
+    if (nextWidth === lastWindowWidth) return;
+    lastWindowWidth = nextWidth;
+    fitHeroTitle();
+    cachedHeroHeight = hero.offsetHeight || window.innerHeight;
+    updateCoveredState();
+  };
+  window.addEventListener('resize', onResize, { passive: true });
+  cleanupResize = () => window.removeEventListener('resize', onResize);
+
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!hero || reducedMotionQuery.matches) return;
+  const isMobileOrTouch = window.matchMedia(
+    '(max-width: 768px), (hover: none) and (pointer: coarse)'
+  ).matches;
+
+  if (isMobileOrTouch || reducedMotionQuery.matches) {
+    const onScrollMobile = () => {
+      updateCoveredState();
+    };
+    window.addEventListener('scroll', onScrollMobile, { passive: true });
+    cleanupScroll = () => window.removeEventListener('scroll', onScrollMobile);
+    return;
+  }
 
   const parallaxNodes = Array.from(hero.querySelectorAll('[data-parallax-y]'));
   let targetMouseX = 0;
@@ -55,7 +100,7 @@ onMounted(() => {
     currentMouseY += (targetMouseY - currentMouseY) * 0.08;
     currentScroll += (targetScroll - currentScroll) * 0.1;
 
-    const heroHeight = Math.max(1, hero.offsetHeight);
+    const heroHeight = Math.max(1, cachedHeroHeight);
     const scrollProgress = Math.min(1.2, Math.max(0, currentScroll / heroHeight));
 
     for (const node of parallaxNodes) {
@@ -83,7 +128,7 @@ onMounted(() => {
       Math.abs(targetMouseY - currentMouseY) < 0.002 &&
       Math.abs(targetScroll - currentScroll) < 0.2;
 
-    if (!settled && heroInView) {
+    if (!settled && heroInView && !isCovered.value) {
       rafId = requestAnimationFrame(tickParallax);
     } else {
       rafId = null;
@@ -91,19 +136,20 @@ onMounted(() => {
   }
 
   function requestTick() {
-    if (!rafId && heroInView) {
+    if (!rafId && heroInView && !isCovered.value) {
       rafId = requestAnimationFrame(tickParallax);
     }
   }
 
   const onScroll = () => {
-    targetScroll = window.scrollY || 0;
+    targetScroll = updateCoveredState();
     requestTick();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   cleanupScroll = () => window.removeEventListener('scroll', onScroll);
 
   const onPointerMove = (event) => {
+    if (isCovered.value) return;
     const rect = hero.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = (event.clientX - rect.left) / rect.width;
@@ -119,8 +165,8 @@ onMounted(() => {
     requestTick();
   };
 
-  hero.addEventListener('pointermove', onPointerMove);
-  hero.addEventListener('pointerleave', onPointerLeave);
+  hero.addEventListener('pointermove', onPointerMove, { passive: true });
+  hero.addEventListener('pointerleave', onPointerLeave, { passive: true });
   cleanupPointer = () => {
     hero.removeEventListener('pointermove', onPointerMove);
     hero.removeEventListener('pointerleave', onPointerLeave);
@@ -130,7 +176,7 @@ onMounted(() => {
     (entries) => {
       for (const entry of entries) {
         heroInView = entry.isIntersecting;
-        if (heroInView) {
+        if (heroInView && !isCovered.value) {
           requestTick();
         } else if (rafId) {
           cancelAnimationFrame(rafId);
@@ -159,7 +205,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section ref="heroRef" id="hero" class="gdg-hero" :class="lightPos">
+  <section
+    ref="heroRef"
+    id="hero"
+    class="gdg-hero"
+    :class="[lightPos, { 'is-covered': isCovered }]"
+  >
     <div class="hero-bg" aria-hidden="true">
       <div class="irid-dark-bg">
         <div class="irid-orb o1" data-parallax-y="-0.12" data-parallax-mouse="18"></div>

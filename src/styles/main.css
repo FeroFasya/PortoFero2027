@@ -47,7 +47,7 @@ a {
   position: fixed;
   top: 20px;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
   width: min(1160px, calc(100% - 32px));
   z-index: 40;
   display: flex;
@@ -65,8 +65,8 @@ a {
   box-shadow:
     0 18px 42px rgba(0, 0, 0, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
 }
 
 .gdg-brand {
@@ -181,6 +181,7 @@ a {
   top: 0;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,6 +189,18 @@ a {
   overflow: hidden;
   background: #06070b;
   isolation: isolate;
+  contain: layout style paint;
+}
+
+.gdg-hero.is-covered .hero-bg,
+.gdg-hero.is-covered .hero-center,
+.gdg-hero.is-covered .scroll-cue {
+  visibility: hidden;
+}
+
+.gdg-hero.is-covered .irid-orb,
+.gdg-hero.is-covered .chrome-pixel-title {
+  animation-play-state: paused !important;
 }
 
 .hero-bg {
@@ -209,54 +222,79 @@ a {
 .irid-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(92px);
+  filter: blur(28px);
   mix-blend-mode: screen;
   translate: var(--px, 0px) var(--py, 0px);
   will-change: transform, translate;
 }
 
 .irid-orb.o1 {
-  width: 46vw;
-  height: 46vw;
-  max-width: 600px;
-  max-height: 600px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(14, 165, 233, 0.08) 65%, transparent 100%);
+  width: 60vw;
+  height: 60vw;
+  max-width: 720px;
+  max-height: 720px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.36) 0%,
+    rgba(14, 165, 233, 0.14) 38%,
+    transparent 72%
+  );
   animation: iridDrift1 16s ease-in-out infinite alternate;
 }
 
 .irid-orb.o2 {
-  width: 48vw;
-  height: 48vw;
-  max-width: 640px;
-  max-height: 640px;
-  background: radial-gradient(circle, rgba(167, 139, 250, 0.38) 0%, rgba(139, 92, 246, 0.08) 65%, transparent 100%);
+  width: 64vw;
+  height: 64vw;
+  max-width: 780px;
+  max-height: 780px;
+  background: radial-gradient(
+    circle,
+    rgba(167, 139, 250, 0.38) 0%,
+    rgba(139, 92, 246, 0.14) 38%,
+    transparent 72%
+  );
   animation: iridDrift2 20s ease-in-out infinite alternate;
 }
 
 .irid-orb.o3 {
-  width: 42vw;
-  height: 42vw;
-  max-width: 540px;
-  max-height: 540px;
-  background: radial-gradient(circle, rgba(251, 113, 133, 0.26) 0%, rgba(253, 186, 116, 0.1) 62%, transparent 100%);
+  width: 58vw;
+  height: 58vw;
+  max-width: 700px;
+  max-height: 700px;
+  background: radial-gradient(
+    circle,
+    rgba(251, 113, 133, 0.28) 0%,
+    rgba(253, 186, 116, 0.11) 40%,
+    transparent 72%
+  );
   animation: iridDrift1 18s ease-in-out infinite alternate-reverse;
 }
 
 .irid-orb.o4 {
-  width: 40vw;
-  height: 40vw;
-  max-width: 520px;
-  max-height: 520px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.28) 0%, rgba(45, 212, 191, 0.07) 64%, transparent 100%);
+  width: 58vw;
+  height: 58vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(
+    circle,
+    rgba(52, 211, 153, 0.28) 0%,
+    rgba(45, 212, 191, 0.1) 40%,
+    transparent 72%
+  );
   animation: iridDrift2 15s ease-in-out infinite alternate-reverse;
 }
 
 .irid-orb.o5 {
-  width: 34vw;
-  height: 34vw;
-  max-width: 460px;
-  max-height: 460px;
-  background: radial-gradient(circle, rgba(224, 231, 255, 0.24) 0%, transparent 70%);
+  width: 52vw;
+  height: 52vw;
+  max-width: 640px;
+  max-height: 640px;
+  background: radial-gradient(
+    circle,
+    rgba(224, 231, 255, 0.22) 0%,
+    rgba(224, 231, 255, 0.08) 38%,
+    transparent 70%
+  );
   animation: iridDrift1 14s ease-in-out infinite alternate;
 }
 
@@ -666,13 +704,11 @@ a {
   gap: 9px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(18, 22, 34, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.11);
   font-size: 0.82rem;
   font-weight: 500;
   color: rgba(241, 245, 249, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 
 .dot {
@@ -772,13 +808,11 @@ a {
   border-radius: 22px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(14, 16, 26, 0.55) 100%
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(14, 16, 26, 0.78) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -920,6 +954,7 @@ a {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   padding: clamp(96px, 14vh, 152px) clamp(20px, 5vw, 48px);
   background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(99, 102, 241, 0.06) 0%, transparent 72%), transparent;
+  contain: layout style;
 }
 
 .crossroads-inner {
@@ -963,16 +998,15 @@ a {
 
 .cat-aura {
   position: absolute;
-  width: 120%;
-  height: 120%;
+  width: 145%;
+  height: 145%;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(96, 165, 250, 0.16) 0%,
-    rgba(167, 139, 250, 0.08) 45%,
+    rgba(96, 165, 250, 0.18) 0%,
+    rgba(167, 139, 250, 0.08) 42%,
     transparent 72%
   );
-  filter: blur(28px);
   pointer-events: none;
 }
 
@@ -1077,6 +1111,7 @@ a {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   padding: clamp(96px, 13vh, 148px) clamp(20px, 5vw, 48px);
   background: radial-gradient(ellipse 72% 45% at 50% 0%, rgba(56, 189, 248, 0.04) 0%, transparent 72%), transparent;
+  contain: layout style;
 }
 
 .cert-inner {
@@ -1129,10 +1164,8 @@ a {
   font-size: 0.84rem;
   font-weight: 500;
   color: rgba(203, 213, 225, 0.78);
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
@@ -1289,21 +1322,27 @@ a {
   justify-content: center;
   padding: 20px;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.24s ease;
+  transition: opacity 0.24s ease, visibility 0s linear 0.24s;
 }
 
 .cert-modal.is-open {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.24s ease, visibility 0s linear 0s;
 }
 
 .cert-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(4, 5, 10, 0.76);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(4, 5, 10, 0.78);
+}
+
+.cert-modal.is-open .cert-modal-backdrop {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .cert-modal-card {
@@ -1480,6 +1519,7 @@ a {
   position: relative;
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   padding: clamp(72px, 10vh, 112px) clamp(20px, 5vw, 48px);
+  contain: layout style;
 }
 
 .contact-inner {
@@ -1833,18 +1873,16 @@ a {
   gap: 18px;
   padding: 26px 28px;
   border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(14, 16, 26, 0.6) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(14, 16, 26, 0.82) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
 }
 
 .work-card:hover {
   transform: translateY(-3px);
   border-color: rgba(255, 255, 255, 0.24);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(16, 18, 28, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(16, 18, 28, 0.88) 100%);
 }
 
 .work-card-top {
@@ -2091,6 +2129,80 @@ a {
 
   .brand-divider {
     display: none;
+  }
+}
+
+/* Dedicated Mobile & Touch GPU Compositing Optimization */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .gdg-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: linear-gradient(180deg, rgba(28, 32, 48, 0.92) 0%, rgba(12, 14, 22, 0.96) 100%);
+    box-shadow:
+      0 10px 24px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .footer-pill-bar,
+  .portrait-tag,
+  .miaw-bubble,
+  .funfact-bubble {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(12, 15, 26, 0.94);
+  }
+
+  .cert-modal.is-open .cert-modal-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(4, 5, 10, 0.86);
+  }
+
+  .irid-orb {
+    filter: none;
+    mix-blend-mode: normal;
+    animation: none;
+    will-change: auto;
+  }
+
+  .chrome-pixel-title {
+    animation: none;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  }
+
+  .bokeh-el {
+    filter: blur(8px);
+    will-change: auto;
+    opacity: 0.5;
+  }
+
+  .content-sheet {
+    box-shadow:
+      0 -14px 32px rgba(0, 0, 0, 0.58),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .portrait-frame {
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.48),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .miaw-sprite,
+  .dance-sprite,
+  .giant-name {
+    filter: none;
+  }
+
+  .confused-cat-img {
+    animation: none;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.48));
+  }
+
+  .spectrum-glow {
+    height: 8px;
+    filter: none;
+    opacity: 0.45;
   }
 }
 

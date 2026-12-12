@@ -7,6 +7,7 @@ const wordmarkWrapRef = ref(null);
 const giantNameRef = ref(null);
 
 let topoRaf = null;
+let resizeTimer = null;
 let footerObserver = null;
 let cleanupListeners = null;
 
@@ -35,11 +36,19 @@ onMounted(() => {
     document.fonts.ready.then(fitGiantName);
   }
 
+  let lastWindowWidth = window.innerWidth;
   const canvas = canvasRef.value;
   const footer = footerRef.value;
+
   if (!canvas || !footer) {
-    window.addEventListener('resize', fitGiantName);
-    cleanupListeners = () => window.removeEventListener('resize', fitGiantName);
+    const onResizeFallback = () => {
+      const nextWidth = window.innerWidth;
+      if (nextWidth === lastWindowWidth) return;
+      lastWindowWidth = nextWidth;
+      fitGiantName();
+    };
+    window.addEventListener('resize', onResizeFallback, { passive: true });
+    cleanupListeners = () => window.removeEventListener('resize', onResizeFallback);
     fitGiantName();
     return;
   }
@@ -48,10 +57,17 @@ onMounted(() => {
   if (!ctx) return;
 
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isCoarsePointer = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
   let width = 0;
   let height = 0;
   let dpr = 1;
+  let isCompact = false;
+  let cols = 52;
+  let rows = 26;
+  let field = new Float32Array((cols + 1) * (rows + 1));
   let isVisible = false;
+  let lastFrameTime = 0;
   const startTime = performance.now();
 
   let pointerX = 0.5;
@@ -102,8 +118,6 @@ onMounted(() => {
 
     ctx.clearRect(0, 0, width, height);
 
-    const cols = 68;
-    const rows = Math.max(26, Math.round((cols * height) / Math.max(1, width)));
     const cellW = width / cols;
     const cellH = height / rows;
     const aspect = width / Math.max(1, height);
@@ -111,13 +125,12 @@ onMounted(() => {
     const px = (smoothPX - 0.5) * 2.2 * aspect;
     const py = (smoothPY - 0.5) * 2.2;
 
-    const field = new Float32Array((cols + 1) * (rows + 1));
-
     for (let j = 0; j <= rows; j++) {
       const ny = (j / rows - 0.5) * 2.2;
+      const rowStart = j * (cols + 1);
       for (let i = 0; i <= cols; i++) {
         const nx = (i / cols - 0.5) * 2.2 * aspect;
-        field[j * (cols + 1) + i] = topoField(nx, ny, t, px, py, smoothActive);
+        field[rowStart + i] = topoField(nx, ny, t, px, py, smoothActive);
       }
     }
 
@@ -204,17 +217,32 @@ onMounted(() => {
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     width = Math.max(1, Math.floor(rect.width));
     height = Math.max(1, Math.floor(rect.height));
+    isCompact = width < 768 || isCoarsePointer;
+    dpr = isCompact ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    cols = isCompact ? 28 : 52;
+    rows = isCompact
+      ? Math.min(40, Math.max(18, Math.round((cols * height) / width)))
+      : Math.min(36, Math.max(22, Math.round((cols * height) / width)));
+
+    const neededSize = (cols + 1) * (rows + 1);
+    if (!field || field.length !== neededSize) {
+      field = new Float32Array(neededSize);
+    }
   }
 
   function loop(now) {
     if (!isVisible) return;
-    drawFrame(now);
+    const minInterval = isCompact ? 45 : 33;
+    if (now - lastFrameTime >= minInterval) {
+      lastFrameTime = now;
+      drawFrame(now);
+    }
     topoRaf = requestAnimationFrame(loop);
   }
 
@@ -231,20 +259,32 @@ onMounted(() => {
   };
 
   const onResize = () => {
-    fitGiantName();
-    resize();
-    if (reducedMotionQuery.matches) {
-      drawFrame(performance.now());
-    }
+    const nextWidth = window.innerWidth;
+    if (nextWidth === lastWindowWidth) return;
+    lastWindowWidth = nextWidth;
+
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resizeTimer = null;
+      fitGiantName();
+      resize();
+      if (reducedMotionQuery.matches) {
+        drawFrame(performance.now());
+      }
+    }, 150);
   };
 
-  footer.addEventListener('pointermove', onPointerMove);
-  footer.addEventListener('pointerleave', onPointerLeave);
-  window.addEventListener('resize', onResize);
+  if (!isCoarsePointer) {
+    footer.addEventListener('pointermove', onPointerMove, { passive: true });
+    footer.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  }
+  window.addEventListener('resize', onResize, { passive: true });
 
   cleanupListeners = () => {
-    footer.removeEventListener('pointermove', onPointerMove);
-    footer.removeEventListener('pointerleave', onPointerLeave);
+    if (!isCoarsePointer) {
+      footer.removeEventListener('pointermove', onPointerMove);
+      footer.removeEventListener('pointerleave', onPointerLeave);
+    }
     window.removeEventListener('resize', onResize);
   };
 
@@ -261,6 +301,7 @@ onMounted(() => {
       for (const entry of entries) {
         isVisible = entry.isIntersecting;
         if (isVisible) {
+          lastFrameTime = 0;
           if (!topoRaf) topoRaf = requestAnimationFrame(loop);
         } else if (topoRaf) {
           cancelAnimationFrame(topoRaf);
@@ -274,6 +315,10 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  if (resizeTimer) {
+    clearTimeout(resizeTimer);
+    resizeTimer = null;
+  }
   if (topoRaf) {
     cancelAnimationFrame(topoRaf);
     topoRaf = null;
