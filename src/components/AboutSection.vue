@@ -80,14 +80,6 @@ onBeforeUnmount(() => {
               <span>9+ Shipped Client Systems</span>
             </li>
             <li class="highlight-pill">
-              <span class="dot dot-green" aria-hidden="true"></span>
-              <span>Global #1 · Google Cloud Arcade</span>
-            </li>
-            <li class="highlight-pill">
-              <span class="dot dot-yellow" aria-hidden="true"></span>
-              <span>1st Place · Vibe Coding</span>
-            </li>
-            <li class="highlight-pill">
               <span class="dot dot-red" aria-hidden="true"></span>
               <span>BTS.ID Frontend Intern</span>
             </li>
