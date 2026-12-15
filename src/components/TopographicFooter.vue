@@ -1,5 +1,8 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { useTheme } from '../composables/useTheme';
+
+const { isLight } = useTheme();
 
 const footerRef = ref(null);
 const canvasRef = ref(null);
@@ -10,6 +13,7 @@ let topoRaf = null;
 let resizeTimer = null;
 let footerObserver = null;
 let cleanupListeners = null;
+let stopThemeWatch = null;
 
 function fitGiantName() {
   const el = giantNameRef.value;
@@ -77,7 +81,7 @@ onMounted(() => {
   let pointerActive = 0;
   let smoothActive = 0;
 
-  const levels = [
+  const DARK_LEVELS = [
     { value: -0.78, color: 'rgba(66, 133, 244, 0.14)', width: 1.0 },
     { value: -0.58, color: 'rgba(99, 102, 241, 0.18)', width: 1.0 },
     { value: -0.38, color: 'rgba(56, 189, 248, 0.22)', width: 1.2 },
@@ -86,6 +90,18 @@ onMounted(() => {
     { value: 0.22, color: 'rgba(66, 133, 244, 0.24)', width: 1.1 },
     { value: 0.42, color: 'rgba(139, 92, 246, 0.20)', width: 1.0 },
     { value: 0.62, color: 'rgba(52, 211, 153, 0.24)', width: 1.25 },
+    { value: 0.82, color: 'rgba(234, 67, 53, 0.16)', width: 1.0 }
+  ];
+
+  const LIGHT_LEVELS = [
+    { value: -0.78, color: 'rgba(37, 99, 235, 0.22)', width: 1.0 },
+    { value: -0.58, color: 'rgba(14, 165, 233, 0.24)', width: 1.0 },
+    { value: -0.38, color: 'rgba(99, 102, 241, 0.20)', width: 1.2 },
+    { value: -0.18, color: 'rgba(16, 185, 129, 0.22)', width: 1.0 },
+    { value: 0.02, color: 'rgba(217, 119, 6, 0.20)', width: 1.3 },
+    { value: 0.22, color: 'rgba(59, 130, 246, 0.24)', width: 1.1 },
+    { value: 0.42, color: 'rgba(124, 58, 237, 0.18)', width: 1.0 },
+    { value: 0.62, color: 'rgba(13, 148, 136, 0.22)', width: 1.25 },
     { value: 0.82, color: 'rgba(234, 67, 53, 0.16)', width: 1.0 }
   ];
 
@@ -134,7 +150,8 @@ onMounted(() => {
       }
     }
 
-    for (const lvl of levels) {
+    const activeLevels = isLight.value ? LIGHT_LEVELS : DARK_LEVELS;
+    for (const lvl of activeLevels) {
       const threshold = lvl.value;
       ctx.beginPath();
       ctx.strokeStyle = lvl.color;
@@ -291,6 +308,12 @@ onMounted(() => {
   fitGiantName();
   resize();
 
+  stopThemeWatch = watch(isLight, () => {
+    if (width && height) {
+      drawFrame(performance.now());
+    }
+  });
+
   if (reducedMotionQuery.matches) {
     drawFrame(performance.now());
     return;
@@ -315,6 +338,10 @@ onMounted(() => {
 });
 
 onBeforeUnmount(() => {
+  if (stopThemeWatch) {
+    stopThemeWatch();
+    stopThemeWatch = null;
+  }
   if (resizeTimer) {
     clearTimeout(resizeTimer);
     resizeTimer = null;

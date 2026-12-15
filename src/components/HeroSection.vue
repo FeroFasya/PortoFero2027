@@ -220,6 +220,105 @@ onBeforeUnmount(() => {
         <div class="irid-orb o5" data-parallax-y="-0.06" data-parallax-mouse="24"></div>
       </div>
 
+      <div class="sky-clouds" aria-hidden="true">
+        <svg class="sky-cloud cloud-1" viewBox="0 0 180 78" fill="none">
+          <g fill="rgba(255,255,255,0.86)">
+            <rect x="78" y="6" width="26" height="12" rx="1.5" />
+            <rect x="52" y="18" width="78" height="12" rx="1.5" />
+            <rect x="26" y="30" width="128" height="14" rx="1.5" />
+            <rect x="10" y="44" width="158" height="14" rx="1.5" />
+            <rect x="24" y="58" width="122" height="12" rx="1.5" />
+          </g>
+          <g
+            fill="rgba(79, 146, 206, 0.52)"
+            font-family="'JetBrains Mono', monospace"
+            font-size="8.5"
+            font-weight="500"
+          >
+            <text x="84" y="15">+</text>
+            <text x="97" y="15">.</text>
+            <text x="58" y="27">t</text>
+            <text x="74" y="27">%</text>
+            <text x="91" y="27">t</text>
+            <text x="112" y="27">:</text>
+            <text x="34" y="40">.</text>
+            <text x="51" y="40">+</text>
+            <text x="70" y="40">s</text>
+            <text x="90" y="40">t</text>
+            <text x="112" y="40">:</text>
+            <text x="134" y="40">+</text>
+            <text x="20" y="54">s</text>
+            <text x="42" y="54">t</text>
+            <text x="64" y="54">:</text>
+            <text x="86" y="54">s</text>
+            <text x="106" y="54">%</text>
+            <text x="128" y="54">.</text>
+            <text x="148" y="54">t</text>
+            <text x="38" y="67">:</text>
+            <text x="66" y="67">.</text>
+            <text x="96" y="67">+</text>
+            <text x="122" y="67">.</text>
+          </g>
+        </svg>
+
+        <svg class="sky-cloud cloud-2" viewBox="0 0 144 62" fill="none">
+          <g fill="rgba(255,255,255,0.8)">
+            <rect x="54" y="6" width="36" height="11" rx="1.5" />
+            <rect x="30" y="17" width="84" height="11" rx="1.5" />
+            <rect x="12" y="28" width="118" height="12" rx="1.5" />
+            <rect x="24" y="40" width="92" height="11" rx="1.5" />
+          </g>
+          <g
+            fill="rgba(79, 146, 206, 0.48)"
+            font-family="'JetBrains Mono', monospace"
+            font-size="8"
+            font-weight="500"
+          >
+            <text x="62" y="14">+</text>
+            <text x="77" y="14">:</text>
+            <text x="38" y="25">t</text>
+            <text x="58" y="25">s</text>
+            <text x="80" y="25">.</text>
+            <text x="98" y="25">t</text>
+            <text x="20" y="37">.</text>
+            <text x="44" y="37">%</text>
+            <text x="68" y="37">t</text>
+            <text x="92" y="37">+</text>
+            <text x="114" y="37">s</text>
+            <text x="34" y="48">:</text>
+            <text x="60" y="48">s</text>
+            <text x="86" y="48">.</text>
+          </g>
+        </svg>
+
+        <svg class="sky-cloud cloud-3" viewBox="0 0 120 52" fill="none">
+          <g fill="rgba(255,255,255,0.72)">
+            <rect x="44" y="5" width="32" height="10" rx="1.5" />
+            <rect x="20" y="15" width="76" height="11" rx="1.5" />
+            <rect x="10" y="26" width="96" height="11" rx="1.5" />
+            <rect x="28" y="37" width="60" height="9" rx="1.5" />
+          </g>
+          <g
+            fill="rgba(79, 146, 206, 0.44)"
+            font-family="'JetBrains Mono', monospace"
+            font-size="7.5"
+            font-weight="500"
+          >
+            <text x="52" y="13">:</text>
+            <text x="64" y="13">+</text>
+            <text x="30" y="23">s</text>
+            <text x="54" y="23">t</text>
+            <text x="78" y="23">.</text>
+            <text x="18" y="34">+</text>
+            <text x="46" y="34">%</text>
+            <text x="72" y="34">s</text>
+            <text x="92" y="34">:</text>
+            <text x="44" y="44">.</text>
+            <text x="68" y="44">t</text>
+          </g>
+        </svg>
+      </div>
+
       <div class="pixel-matrix-bg"></div>
       <div class="hero-vignette"></div>
 

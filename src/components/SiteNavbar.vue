@@ -1,7 +1,9 @@
 <script setup>
 import { useRoute } from 'vue-router';
+import { useTheme } from '../composables/useTheme';
 
 const route = useRoute();
+const { isLight, toggleTheme } = useTheme();
 </script>
 
 <template>
@@ -60,6 +62,50 @@ const route = useRoute();
         Certificates
       </RouterLink>
       <RouterLink class="nav-link" :to="{ path: '/', hash: '#contact' }">Contact</RouterLink>
+
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        :aria-label="isLight ? 'Switch to Dark Mode' : 'Switch to Milky Sky Light Mode'"
+        :title="isLight ? 'Switch to Dark Mode' : 'Switch to Milky Sky Light Mode'"
+        @click="toggleTheme"
+      >
+        <svg
+          v-if="!isLight"
+          class="theme-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9" />
+          <path
+            d="M12 2.5V5M12 19V21.5M4.93 4.93L6.7 6.7M17.3 17.3L19.07 19.07M2.5 12H5M19 12H21.5M4.93 19.07L6.7 17.3M17.3 6.7L19.07 4.93"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <svg
+          v-else
+          class="theme-icon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.2 14.5A8.2 8.2 0 0 1 9.5 3.8a8.2 8.2 0 1 0 10.7 10.7Z"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
 
       <RouterLink class="neu-cv-btn" :to="{ path: '/', hash: '#contact' }">
         <svg class="neu-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">

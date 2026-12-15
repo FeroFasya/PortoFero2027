@@ -73,6 +73,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .gdg-brackets {
@@ -85,6 +86,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 
 .gdg-brand-text strong {
@@ -108,13 +110,15 @@ a {
 .gdg-nav-links {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   font-size: 0.84rem;
   font-weight: 500;
+  flex-shrink: 0;
 }
 
 .nav-link {
   color: rgba(226, 232, 240, 0.76);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -131,6 +135,8 @@ a {
   gap: 8px;
   padding: 9px 18px;
   border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-family: var(--font-sans);
   font-size: 0.82rem;
   font-weight: 600;
@@ -171,6 +177,54 @@ a {
 .neu-icon {
   flex-shrink: 0;
   opacity: 0.9;
+}
+
+/* Tactile Theme Toggle Button (Sun / Moon) */
+.theme-toggle-btn {
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #e2e8f0;
+  background: linear-gradient(145deg, #1b2030 0%, #0d1018 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    -3px -3px 8px rgba(255, 255, 255, 0.07),
+    5px 6px 14px rgba(0, 0, 0, 0.78),
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-1px);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    -4px -4px 10px rgba(255, 255, 255, 0.09),
+    6px 8px 18px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.theme-icon {
+  display: block;
+}
+
+/* Light-Mode Pixel-ASCII Clouds (hidden in Dark Mode) */
+.sky-clouds {
+  display: none;
 }
 
 /* ==========================================================================
@@ -2608,10 +2662,26 @@ a {
   }
 }
 
+@media (max-width: 980px) {
+  .brand-divider,
+  .brand-sub {
+    display: none;
+  }
+
+  .gdg-nav-links {
+    gap: 11px;
+  }
+}
+
 @media (max-width: 768px) {
   .gdg-nav {
     top: 14px;
     padding: 8px 12px 8px 14px;
+  }
+
+  .brand-divider,
+  .brand-sub {
+    display: inline;
   }
 
   .nav-link {
@@ -2620,15 +2690,59 @@ a {
 }
 
 @media (max-width: 480px) {
+  .gdg-nav {
+    width: calc(100% - 20px);
+    gap: 8px;
+    padding: 7px 10px 7px 12px;
+  }
+
+  .gdg-brand {
+    gap: 7px;
+  }
+
+  .gdg-brackets {
+    width: 24px;
+    height: 14px;
+  }
+
   .gdg-brand-text {
     flex-direction: column;
     align-items: flex-start;
     gap: 1px;
     line-height: 1.15;
+    min-width: 0;
+  }
+
+  .gdg-brand-text strong {
+    font-size: 0.78rem;
+  }
+
+  .brand-sub {
+    font-size: 0.71rem;
   }
 
   .brand-divider {
     display: none;
+  }
+
+  .gdg-nav-links {
+    gap: 7px;
+  }
+
+  .theme-toggle-btn {
+    width: 31px;
+    height: 31px;
+  }
+
+  .neu-cv-btn {
+    padding: 7px 11px;
+    font-size: 0.73rem;
+    gap: 5px;
+  }
+
+  .neu-icon {
+    width: 12px;
+    height: 12px;
   }
 }
 
