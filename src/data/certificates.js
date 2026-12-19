@@ -11,7 +11,7 @@ export const CATEGORY_DOT = {
 export const CERTIFICATES = [
   {
     id: 21,
-    title: 'Frontend Developer Internship — BTS.ID',
+    title: 'Frontend Developer Internship at BTS.ID',
     category: 'Experience',
     desc: "Completed a frontend engineering internship at BTS.ID (PT Intersolusi Teknologi Asia), building the PITO'DO Kanban board in a professional team workflow.",
     date: 'Aug – Sep 2026',

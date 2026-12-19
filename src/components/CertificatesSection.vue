@@ -101,8 +101,8 @@ onBeforeUnmount(() => {
     <div class="cert-inner">
       <div class="cert-header">
         <div>
-          <span class="cert-eyebrow">03 · CERTIFICATES &amp; CREDENTIALS</span>
-          <h2 class="cert-title">Verified milestones, workshops &amp; awards.</h2>
+          <span class="cert-eyebrow">03 · CERTIFICATES</span>
+          <h2 class="cert-title">Earned along the way.</h2>
         </div>
 
         <div class="cert-filters" role="tablist" aria-label="Filter certificates by category">

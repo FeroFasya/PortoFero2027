@@ -15,11 +15,11 @@
       </div>
 
       <div class="crossroads-actions">
-        <RouterLink class="path-btn path-left" to="/clients">
+        <RouterLink class="checkpoint-link path-left" to="/clients">
           <span class="path-arrow" aria-hidden="true">←</span>
           <span>My Clients</span>
         </RouterLink>
-        <RouterLink class="path-btn path-right" to="/creative">
+        <RouterLink class="checkpoint-link path-right" to="/creative">
           <span>Creative Works</span>
           <span class="path-arrow" aria-hidden="true">→</span>
         </RouterLink>

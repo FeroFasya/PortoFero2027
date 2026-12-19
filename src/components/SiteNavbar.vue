@@ -8,7 +8,7 @@ const { isLight, toggleTheme } = useTheme();
 
 <template>
   <header class="gdg-nav">
-    <RouterLink to="/" class="gdg-brand" aria-label="Home — Software Engineer | IT Student">
+    <RouterLink to="/" class="gdg-brand" aria-label="Home | Software Engineer | IT Student">
       <svg class="gdg-brackets" viewBox="0 0 32 18" fill="none" aria-hidden="true">
         <path
           d="M11 2L3 9"

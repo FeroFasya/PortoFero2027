@@ -61,7 +61,7 @@ export const CLIENTS = [
     ],
     stack: ['Vue.js', 'Tailwind CSS', 'Vercel'],
     sections: [
-      { label: '01 · STUDIO HERO', title: 'Hero — "Building a Home Made Effortless" (Bontang, East Kalimantan)' },
+      { label: '01 · STUDIO HERO', title: 'Hero: "Building a Home Made Effortless" (Bontang, East Kalimantan)' },
       { label: '02 · WORK CATALOG', title: 'Project Catalog (YS House, Studio GO, DD House)' },
       { label: '03 · WORKFLOW & CONTACT', title: '6-Stage Design & Build Process & Direct WhatsApp Inquiry' }
     ]
@@ -117,7 +117,7 @@ export const CLIENTS = [
     ],
     stack: ['HTML5', 'Tailwind CSS', 'Netlify'],
     sections: [
-      { label: '01 · WORKSHOP HERO', title: 'Hero — Depok Custom Kitchen Set & Interior Specialist' },
+      { label: '01 · WORKSHOP HERO', title: 'Hero: Depok Custom Kitchen Set & Interior Specialist' },
       { label: '02 · SERVICE CATALOG', title: 'Core Services: Kitchen Sets, Wardrobes & TV Backdrops' },
       { label: '03 · SURVEY BOOKING', title: 'Citayam-Depok Workshop Info & WhatsApp Consultation' }
     ]
@@ -173,7 +173,7 @@ export const CLIENTS = [
     ],
     stack: ['HTML5', 'Tailwind CSS', 'JavaScript'],
     sections: [
-      { label: '01 · EDITORIAL HERO', title: 'Hero — "Premium Wedding Organizer — Bandung"' },
+      { label: '01 · EDITORIAL HERO', title: 'Hero: "Premium Wedding Organizer, Bandung"' },
       { label: '02 · WEDDING PACKAGES', title: 'Transparent Tier Comparison (Intimate 55M, Grand 65M, Royal 89M)' },
       { label: '03 · SHOWCASE & BOOKING', title: 'Wedding Film Highlights & WhatsApp Date Consultation' }
     ]
@@ -246,17 +246,17 @@ export const CLIENTS = [
   {
     slug: 'r-japan-illustrator',
     recentRank: 1,
-    title: 'R — Japan Illustrator',
+    title: 'R (Japan Illustrator)',
     location: 'Japan',
     category: 'Art Portfolio',
     accent: 'red',
     tagBadge: 'PERSONAL ART PORTFOLIO',
-    domainPreview: 'r-illustrator — japan',
+    domainPreview: 'r-illustrator (japan)',
     liveUrl: '',
     thumbnail: '/projects/R_ilust/cover.webp',
     fullMockup: '/projects/R_ilust/full.webp',
     tagline:
-      'Minimalist commission portfolio for an illustrator based in Japan — my very first international client.',
+      'Minimalist commission portfolio for an illustrator based in Japan, my very first international client.',
     summary:
       'Crafted an uncluttered gallery portfolio for an independent illustrator in Japan, marking my very first paid freelance project and international collaboration with artwork kept front and center.',
     highlights: [

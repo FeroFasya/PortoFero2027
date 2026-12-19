@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Antigravity Milky Sky — Optional Light Theme
+   Antigravity Milky Sky (Optional Light Theme)
    Scoped strictly to html[data-theme="light"] for instant modularity.
    ========================================================================== */
 
@@ -154,14 +154,14 @@ html[data-theme="light"] .sky-cloud.cloud-1 {
   top: 19%;
   right: 5%;
   width: clamp(142px, 18vw, 232px);
-  animation: cloudDrift1 18s ease-in-out infinite alternate;
+  animation: cloudFloat1 8.5s ease-in-out infinite;
 }
 
 html[data-theme="light"] .sky-cloud.cloud-2 {
   top: 24%;
   left: 5%;
   width: clamp(114px, 14vw, 178px);
-  animation: cloudDrift2 22s ease-in-out infinite alternate;
+  animation: cloudFloat2 10.5s ease-in-out -2.5s infinite;
 }
 
 html[data-theme="light"] .sky-cloud.cloud-3 {
@@ -169,21 +169,32 @@ html[data-theme="light"] .sky-cloud.cloud-3 {
   left: 16%;
   width: clamp(94px, 11vw, 146px);
   opacity: 0.8;
-  animation: cloudDrift1 16s ease-in-out infinite alternate-reverse;
+  animation: cloudFloat3 9.2s ease-in-out -4.5s infinite;
 }
 
 html[data-theme="light"] .gdg-hero.is-covered .sky-cloud {
   animation-play-state: paused !important;
 }
 
-@keyframes cloudDrift1 {
+@keyframes cloudFloat1 {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(18px, -8px, 0); }
+  33% { transform: translate3d(24px, -11px, 0); }
+  66% { transform: translate3d(10px, 7px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
-@keyframes cloudDrift2 {
+@keyframes cloudFloat2 {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-16px, 8px, 0); }
+  35% { transform: translate3d(-24px, 10px, 0); }
+  70% { transform: translate3d(-10px, -9px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes cloudFloat3 {
+  0% { transform: translate3d(0, 0, 0); }
+  40% { transform: translate3d(20px, 9px, 0); }
+  75% { transform: translate3d(-12px, -7px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 html[data-theme="light"] .pixel-matrix-bg {
@@ -400,6 +411,18 @@ html[data-theme="light"] .cat-aura {
 
 html[data-theme="light"] .confused-cat-img {
   filter: drop-shadow(0 16px 28px rgba(22, 62, 108, 0.2));
+}
+
+html[data-theme="light"] .checkpoint-link {
+  color: #1e406b;
+}
+
+html[data-theme="light"] .checkpoint-link:hover {
+  color: #091729;
+}
+
+html[data-theme="light"] .checkpoint-link::after {
+  background: rgba(15, 34, 58, 0.42);
 }
 
 html[data-theme="light"] .path-btn {
@@ -836,6 +859,10 @@ html[data-theme="light"] .mockup-scroll-cue {
    Mobile & Touch GPU Compositing Guard in Light Mode (Keep 60fps Scroll!)
    ========================================================================== */
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  html[data-theme="light"] .sky-cloud {
+    will-change: auto;
+  }
+
   html[data-theme="light"] .gdg-nav {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

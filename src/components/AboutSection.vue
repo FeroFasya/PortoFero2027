@@ -68,8 +68,8 @@ onBeforeUnmount(() => {
               interactive interfaces that feel deliberate down to the last pixel.
             </p>
             <p>
-              My work spans client enterprise platforms — from ERP systems and live tracking tools to
-              automated billing apps — alongside creative experiments with <strong>3D VRM AI</strong>,
+              My work spans client enterprise platforms, from ERP systems and live tracking tools to
+              automated billing apps, alongside creative experiments with <strong>3D VRM AI</strong>,
               real-time WebSockets, and expressive motion design.
             </p>
           </div>

@@ -7,7 +7,7 @@ export const CREATIVE_WORKS = [
     accent: 'blue',
     tagline: 'Interactive 3D VRM anime dialogue companion powered by LLMs & voice synthesis.',
     summary:
-      'An independent R&D project built together with Miki—combining real-time 3D VRM character rendering with Large Language Model dialogue, response chunking, persistent memory, and Text-to-Speech (TTS).',
+      'An independent R&D project built together with Miki, combining real-time 3D VRM character rendering with Large Language Model dialogue, response chunking, persistent memory, and Text-to-Speech (TTS).',
     highlights: [
       'Real-time Large Language Model API integration with conversational memory',
       'Low-latency response chunking paired with Text-to-Speech (TTS) audio',
@@ -23,7 +23,7 @@ export const CREATIVE_WORKS = [
     accent: 'yellow',
     tagline: 'Visual novel workout companion blending anime culture, fitness, and AI.',
     summary:
-      'Created for #juaravibecoding—KIRA reimagines workout tracking as an interactive visual-novel experience coached by an LLM-powered anime companion.',
+      'Created for #juaravibecoding, KIRA reimagines workout tracking as an interactive visual-novel experience coached by an LLM-powered anime companion.',
     highlights: [
       'Combines gym productivity tracking with anime storytelling',
       'Dynamic AI companion dialogue powered by Large Language Models',
@@ -55,7 +55,7 @@ export const CREATIVE_WORKS = [
     accent: 'red',
     tagline: 'Semantic search engine for Indonesian cuisine built with OWL/RDF & SPARQL.',
     summary:
-      'A semantic information system modeling regional Indonesian dishes in a Knowledge Graph—enabling relational filtering by flavor profile and nutrition via SPARQL queries.',
+      'A semantic information system modeling regional Indonesian dishes in a Knowledge Graph, enabling relational filtering by flavor profile and nutrition via SPARQL queries.',
     highlights: [
       'Custom ontology authored in Protégé using OWL / RDF',
       'Live SPARQL querying powered by Apache Jena Fuseki',
@@ -71,7 +71,7 @@ export const CREATIVE_WORKS = [
     accent: 'blue',
     tagline: 'Interactive psychological narrative exploring character depth and branching choices.',
     summary:
-      'An ongoing passion project in interactive fiction—focusing on psychological storytelling, character arcs, atmospheric pacing, and branching player dialogue.',
+      'An ongoing passion project in interactive fiction focused on psychological storytelling, character arcs, atmospheric pacing, and branching player dialogue.',
     highlights: [
       'Deep focus on psychological themes and grounded character development',
       'Long-term narrative design and script worldbuilding',
